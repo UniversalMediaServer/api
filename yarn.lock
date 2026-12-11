@@ -1033,6 +1033,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mongodb-js/saslprep@npm:^1.5.0":
+  version: 1.6.5
+  resolution: "@mongodb-js/saslprep@npm:1.6.5"
+  dependencies:
+    sparse-bitfield: "npm:^3.0.3"
+  checksum: 10/ddfafb6d2e243710c847289040664709f4c89ef3860938600c9403a5944fef89576e8912ad661da1bacf2889c2f23f8b47af72135046d69b1aa2c9b576bdf9ab
+  languageName: node
+  linkType: hard
+
 "@napi-rs/wasm-runtime@npm:^1.1.4":
   version: 1.2.3
   resolution: "@napi-rs/wasm-runtime@npm:1.2.3"
@@ -2501,6 +2510,13 @@ __metadata:
   version: 7.3.2
   resolution: "bson@npm:7.3.2"
   checksum: 10/c7d3fa5f8c738f51b28692eb479dcbeb9c8e6148d3098cfcf84015101d77fb89b7c8b511aeea3f2bb8556d75fb29b46d095a77e5a0b52b3d4977143830fd557c
+  languageName: node
+  linkType: hard
+
+"bson@npm:^7.3.4":
+  version: 7.3.4
+  resolution: "bson@npm:7.3.4"
+  checksum: 10/f0df76350601fa45ac65845fa93cf2803287de69aaa66ec124c10e53b58a9c7a288ceeef2df3d5c25d64ea2780603ddfb10e65500e462da6cc2061d5727c568c
   languageName: node
   linkType: hard
 
@@ -5069,9 +5085,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb-memory-server-core@npm:11.5.0":
-  version: 11.5.0
-  resolution: "mongodb-memory-server-core@npm:11.5.0"
+"mongodb-connection-string-url@npm:^7.0.2":
+  version: 7.0.3
+  resolution: "mongodb-connection-string-url@npm:7.0.3"
+  dependencies:
+    "@types/whatwg-url": "npm:^13.0.0"
+    whatwg-url: "npm:^15.0.1"
+  checksum: 10/b62f34a0a54f24a7e181cab68bba8619be277b2397656b87b4388fa673a9e1992184f7edfa7cb5b6835620e7983f09f982fec77433bbc5af3afd217af161b65a
+  languageName: node
+  linkType: hard
+
+"mongodb-memory-server-core@npm:12.0.0":
+  version: 12.0.0
+  resolution: "mongodb-memory-server-core@npm:12.0.0"
   dependencies:
     async-mutex: "npm:^0.5.0"
     camelcase: "npm:^6.3.0"
@@ -5079,27 +5105,61 @@ __metadata:
     find-cache-dir: "npm:^3.3.2"
     follow-redirects: "npm:^1.16.3"
     https-proxy-agent: "npm:^7.0.6"
-    mongodb: "npm:~7.5.0"
+    mongodb: "npm:^7.9.0"
     new-find-package-json: "npm:^2.0.0"
     semver: "npm:^7.8.5"
     tar-stream: "npm:^3.2.1"
     tslib: "npm:^2.9.1"
     yauzl: "npm:^3.4.0"
-  checksum: 10/9e058c47f55a38d7ff553de300d0d423ee6c175ac92ec291cd1bec3005a9ea2eb39c109fe3d5a3ecf84a1a41f1d2e3d48a89febb718f1e1e4d28b72a79bd2df8
+  checksum: 10/7e544ed3fd8d97d9862a3dfdda980d5fa241e28e9c0f89c085d4bc5ade61a2060a1c5b50e3040bff1ce99bfd2548315b4224cc5589d3b70b9068b51d425f6a7d
   languageName: node
   linkType: hard
 
-"mongodb-memory-server@npm:^11.0.1":
-  version: 11.5.0
-  resolution: "mongodb-memory-server@npm:11.5.0"
+"mongodb-memory-server@npm:^12.0.0":
+  version: 12.0.0
+  resolution: "mongodb-memory-server@npm:12.0.0"
   dependencies:
-    mongodb-memory-server-core: "npm:11.5.0"
+    mongodb-memory-server-core: "npm:12.0.0"
     tslib: "npm:^2.9.1"
-  checksum: 10/2965b146eac12af69798e3b9b7ac8e36fa95408886ea8b306aae1228445e63859a0e20b8bc48ec8ce80419031c63c24b8316cddb2f6c2be380e7fde7534e0355
+  checksum: 10/223fbdedb61f6efc469d861679f305df78b58cf5c822eb4eb5a9b7ad2c6f6813378812a8a852f0ffe047bad1a7be7b75692eb5c197f528da1f7a3f1fe210c3a5
   languageName: node
   linkType: hard
 
-"mongodb@npm:~7.5, mongodb@npm:~7.5.0":
+"mongodb@npm:^7.9.0":
+  version: 7.10.0
+  resolution: "mongodb@npm:7.10.0"
+  dependencies:
+    "@mongodb-js/saslprep": "npm:^1.5.0"
+    bson: "npm:^7.3.4"
+    mongodb-connection-string-url: "npm:^7.0.2"
+  peerDependencies:
+    "@aws-sdk/credential-providers": ^3.806.0
+    "@mongodb-js/zstd": ^7.0.0
+    gcp-metadata: ^7.0.1
+    kerberos: ^7.0.0
+    mongodb-client-encryption: ^7.2.0
+    snappy: ^7.3.2
+    socks: ^2.8.6
+  peerDependenciesMeta:
+    "@aws-sdk/credential-providers":
+      optional: true
+    "@mongodb-js/zstd":
+      optional: true
+    gcp-metadata:
+      optional: true
+    kerberos:
+      optional: true
+    mongodb-client-encryption:
+      optional: true
+    snappy:
+      optional: true
+    socks:
+      optional: true
+  checksum: 10/8ee7908007e9fc0b939ebde1a05d981967696c05ef6c5cd624b77c25e7dbe17eeff8aca866cfb262cb7d7164de0105ac2ffba2bc41492c872f91fb1b871c9d24
+  languageName: node
+  linkType: hard
+
+"mongodb@npm:~7.5":
   version: 7.5.0
   resolution: "mongodb@npm:7.5.0"
   dependencies:
@@ -6427,6 +6487,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tr46@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "tr46@npm:6.0.0"
+  dependencies:
+    punycode: "npm:^2.3.1"
+  checksum: 10/e6d402eb2b780a40042f327f77b4ae316da1d2b18a29c16e48c239f5267c6005bbf780f854179cfae62b02dfaa70b0e9aad8f0078ccc4225f5b3b3b131928e8f
+  languageName: node
+  linkType: hard
+
 "ts-api-utils@npm:^2.5.0":
   version: 2.5.0
   resolution: "ts-api-utils@npm:2.5.0"
@@ -6704,7 +6773,7 @@ __metadata:
     koa-qs: "npm:3.0.0"
     koa-router: "npm:14.0.0"
     lodash: "npm:4.18.1"
-    mongodb-memory-server: "npm:^11.0.1"
+    mongodb-memory-server: "npm:^12.0.0"
     mongoose: "npm:^9.0.2"
     moviedb-promise: "npm:4.0.8"
     nodemon: "npm:3.1.14"
@@ -6868,6 +6937,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"webidl-conversions@npm:^8.0.0":
+  version: 8.0.1
+  resolution: "webidl-conversions@npm:8.0.1"
+  checksum: 10/0f7007311f1fc257a8e406dd236f13b61fb57cf0fddb476aec33457d2d0add2d012d6df0eeb00934399238e3f3b9dad30f59dc6ac83024ae0ebd5a518bf365e8
+  languageName: node
+  linkType: hard
+
 "whatwg-url@npm:^14.1.0":
   version: 14.2.0
   resolution: "whatwg-url@npm:14.2.0"
@@ -6875,6 +6951,16 @@ __metadata:
     tr46: "npm:^5.1.0"
     webidl-conversions: "npm:^7.0.0"
   checksum: 10/f0a95b0601c64f417c471536a2d828b4c16fe37c13662483a32f02f183ed0f441616609b0663fb791e524e8cd56d9a86dd7366b1fc5356048ccb09b576495e7c
+  languageName: node
+  linkType: hard
+
+"whatwg-url@npm:^15.0.1":
+  version: 15.1.0
+  resolution: "whatwg-url@npm:15.1.0"
+  dependencies:
+    tr46: "npm:^6.0.0"
+    webidl-conversions: "npm:^8.0.0"
+  checksum: 10/9ae5ce70060f2a9ea73799062af6e796ec2477f44bf1a886953b405700e3ab11d15aa0fe7088c4215f839e56a845d5d1c44584ed292a832837a8c8549c566886
   languageName: node
   linkType: hard
 
