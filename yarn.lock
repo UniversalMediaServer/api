@@ -3779,10 +3779,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"helmet@npm:^8.0.0":
-  version: 8.3.1
-  resolution: "helmet@npm:8.3.1"
-  checksum: 10/9157c152a98c1460fb631eea38cb5f4111f5a11299b52b32d979435652bfe359e8c1979d683c8ad623f8ab7a83415874aa0dda162febc5e9211c29b36510c2e6
+"helmet@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "helmet@npm:9.0.0"
+  checksum: 10/2270995f458031bdfee0ed2a4e1b72f831f18fa5cddc7ca897ba7290abe8e48047a61a5610dd970075928a05c96065519eec28c654df0242ed0c35822303908c
   languageName: node
   linkType: hard
 
@@ -6761,7 +6761,7 @@ __metadata:
     debug: "npm:4.4.3"
     episode-parser: "npm:2.0.2"
     eslint: "npm:^10.0.3"
-    helmet: "npm:^8.0.0"
+    helmet: "npm:^9.0.0"
     jest: "npm:30.5.2"
     koa: "npm:^3.1.1"
     koa-bodyparser: "npm:4.4.1"
