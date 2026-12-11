@@ -5070,9 +5070,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb-memory-server-core@npm:11.4.0":
-  version: 11.4.0
-  resolution: "mongodb-memory-server-core@npm:11.4.0"
+"mongodb-memory-server-core@npm:11.5.0":
+  version: 11.5.0
+  resolution: "mongodb-memory-server-core@npm:11.5.0"
   dependencies:
     async-mutex: "npm:^0.5.0"
     camelcase: "npm:^6.3.0"
@@ -5086,17 +5086,17 @@ __metadata:
     tar-stream: "npm:^3.2.1"
     tslib: "npm:^2.9.1"
     yauzl: "npm:^3.4.0"
-  checksum: 10/c299f5a3543ab4fc2c75582275847b9116657dc5216300886bcf9928306f375d0bbb41c19cf5fab358d00b83760ddecd993da1513feff4cca810aa47327e2228
+  checksum: 10/9e058c47f55a38d7ff553de300d0d423ee6c175ac92ec291cd1bec3005a9ea2eb39c109fe3d5a3ecf84a1a41f1d2e3d48a89febb718f1e1e4d28b72a79bd2df8
   languageName: node
   linkType: hard
 
 "mongodb-memory-server@npm:^11.0.1":
-  version: 11.4.0
-  resolution: "mongodb-memory-server@npm:11.4.0"
+  version: 11.5.0
+  resolution: "mongodb-memory-server@npm:11.5.0"
   dependencies:
-    mongodb-memory-server-core: "npm:11.4.0"
+    mongodb-memory-server-core: "npm:11.5.0"
     tslib: "npm:^2.9.1"
-  checksum: 10/41fcacf01ce7dcd111447e364d0bac7838896bc02f9df84f48deb41be315a671aa859be7c531414e9610a3f6f5d7d3b5dcb2eeadd73706702834c6a2d94554f1
+  checksum: 10/2965b146eac12af69798e3b9b7ac8e36fa95408886ea8b306aae1228445e63859a0e20b8bc48ec8ce80419031c63c24b8316cddb2f6c2be380e7fde7534e0355
   languageName: node
   linkType: hard
 
