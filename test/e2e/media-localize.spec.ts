@@ -1,12 +1,14 @@
+import * as os from 'node:os';
+
 import axios from 'axios';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import stoppable from 'stoppable';
 
 import app, { PORT } from '../../src/app';
 import FailedLookups from '../../src/models/FailedLookups';
 import LocalizeMetadata, { LocalizeMetadataInterface } from '../../src/models/LocalizeMetadata';
 import * as apihelper from '../../src/services/external-api-helper';
+import _ from 'lodash';
 
 interface UmsApiLocalizeAxiosResponse  {
   status: number;
@@ -15,7 +17,7 @@ interface UmsApiLocalizeAxiosResponse  {
 }
 
 const appUrl = 'http://localhost:3000';
-let server: stoppable;
+let server;
 let mongod: MongoMemoryServer;
 
 const MOVIE_BLADE_RUNNER_FRENCH = {
@@ -84,12 +86,14 @@ describe('Localize Metadata endpoint', () => {
         mongod = value;
         const mongoUrl = mongod.getUri();
         process.env.MONGO_URL = mongoUrl;
-        return mongoose.connect(mongoUrl);
+        return mongoose.connect(mongoUrl, {
+          // Workaround for NODE-7832 / mongodb driver 7.6+ dynamic import('os') in Jest VM
+          runtimeAdapters: { os }
+        });
       })
       .then(() => {
         mongoose.set('strictQuery', true);
         server = app.listen(PORT, () => {
-          stoppable(server, 0);
           done();
         });
       });
@@ -101,7 +105,8 @@ describe('Localize Metadata endpoint', () => {
   });
 
   afterAll(async() => {
-    server.stop();
+    server.close();
+    await new Promise((resolve) => setTimeout(() => resolve(_.noop), 500)); // avoid jest open handle error
     await mongoose.connection.dropDatabase();
   });
 

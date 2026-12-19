@@ -1,3 +1,5 @@
+import * as os from 'node:os';
+
 import _ from 'lodash';
 import * as mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
@@ -24,7 +26,10 @@ describe('Media Metadata Model', () => {
     mongod = await MongoMemoryServer.create();
     const mongoUrl = mongod.getUri();
     process.env.MONGO_URL = mongoUrl;
-    await mongoose.connect(mongoUrl);
+    await mongoose.connect(mongoUrl, {
+      // Workaround for NODE-7832 / mongodb driver 7.6+ dynamic import('os') in Jest VM
+      runtimeAdapters: { os }
+    });
     mongoose.set('strictQuery', true);
   });
 

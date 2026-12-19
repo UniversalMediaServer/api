@@ -1,7 +1,8 @@
+import * as os from 'node:os';
+
 import axios from 'axios';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import stoppable from 'stoppable';
 
 import app, { PORT } from '../../src/app';
 import FailedLookups from '../../src/models/FailedLookups';
@@ -15,7 +16,7 @@ interface UmsApiSeriesAxiosResponse  {
 }
 
 const appUrl = 'http://localhost:3000';
-let server : stoppable;
+let server;
 let mongod: MongoMemoryServer;
 
 const thirdRockFromTheSunSeries = {
@@ -42,12 +43,14 @@ describe('Media Metadata endpoints', () => {
         mongod = value;
         const mongoUrl = mongod.getUri();
         process.env.MONGO_URL = mongoUrl;
-        return mongoose.connect(mongoUrl);
+        return mongoose.connect(mongoUrl, {
+          // Workaround for NODE-7832 / mongodb driver 7.6+ dynamic import('os') in Jest VM
+          runtimeAdapters: { os }
+        });
       })
       .then(() => {
         mongoose.set('strictQuery', true);
         server = app.listen(PORT, () => {
-          stoppable(server, 0);
           done();
         });
       });
@@ -59,7 +62,7 @@ describe('Media Metadata endpoints', () => {
   });
 
   afterAll(async() => {
-    server.stop();
+    server.close();
     await mongoose.connection.dropDatabase();
   });
 

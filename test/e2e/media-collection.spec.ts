@@ -1,7 +1,8 @@
+import * as os from 'node:os';
+
 import axios from 'axios';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import stoppable from 'stoppable';
 
 import app, { PORT } from '../../src/app';
 import CollectionMetadata, { CollectionMetadataInterface } from '../../src/models/CollectionMetadata';
@@ -16,7 +17,7 @@ interface UmsApiCollectionAxiosResponse  {
 }
 
 const appUrl = 'http://localhost:3000';
-let server : stoppable;
+let server;
 let mongod: MongoMemoryServer;
 
 const COLLECTION_BLADE_RUNNER = {
@@ -34,12 +35,14 @@ describe('Collection Metadata endpoint', () => {
         mongod = value;
         const mongoUrl = mongod.getUri();
         process.env.MONGO_URL = mongoUrl;
-        return mongoose.connect(mongoUrl);
+        return mongoose.connect(mongoUrl, {
+          // Workaround for NODE-7832 / mongodb driver 7.6+ dynamic import('os') in Jest VM
+          runtimeAdapters: { os }
+        });
       })
       .then(() => {
         mongoose.set('strictQuery', true);
         server = app.listen(PORT, () => {
-          stoppable(server, 0);
           done();
         });
       });
@@ -51,7 +54,7 @@ describe('Collection Metadata endpoint', () => {
   });
 
   afterAll(async() => {
-    server.stop();
+    server.close();
     await mongoose.connection.dropDatabase();
   });
 

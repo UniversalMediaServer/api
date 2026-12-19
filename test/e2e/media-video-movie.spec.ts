@@ -1,7 +1,8 @@
+import * as os from 'node:os';
+
 import axios from 'axios';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import stoppable from 'stoppable';
 
 import app, { PORT } from '../../src/app';
 import FailedLookupsModel from '../../src/models/FailedLookups';
@@ -15,7 +16,7 @@ interface UmsApiMediaAxiosResponse  {
 }
 
 const appUrl = 'http://localhost:3000';
-let server: stoppable;
+let server;
 let mongod: MongoMemoryServer;
 
 const MOVIE_INTERSTELLAR = {
@@ -47,12 +48,14 @@ describe('get by all', () => {
         mongod = value;
         const mongoUrl = mongod.getUri();
         process.env.MONGO_URL = mongoUrl;
-        return mongoose.connect(mongoUrl);
+        return mongoose.connect(mongoUrl, {
+          // Workaround for NODE-7832 / mongodb driver 7.6+ dynamic import('os') in Jest VM
+          runtimeAdapters: { os }
+        });
       })
       .then(() => {
         mongoose.set('strictQuery', true);
         server = app.listen(PORT, () => {
-          stoppable(server, 0);
           done();
         });
       });
@@ -64,7 +67,7 @@ describe('get by all', () => {
 
   afterAll(() => {
     if (server) {
-      server.stop();
+      server.close();
     }
   });
 
