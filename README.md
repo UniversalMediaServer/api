@@ -2,9 +2,7 @@
 
 ## Development
 
-The required Node.js and Yarn versions are listed in the `package.json` file. 
-
-You can run `nvm use` and `yvm use` from the project root if you have [Node version manager](https://github.com/nvm-sh/nvm) and [Yarn version manager](https://yvm.js.org)s installed to select the correct version.
+The required Node.js version is listed in the `package.json` file.
 
 ### Environment variables
 
@@ -14,22 +12,22 @@ You can run `nvm use` and `yvm use` from the project root if you have [Node vers
 
 ### Commands
 
-#### `yarn watch`
-Watches for changes to TypeScript files and compiles them to JavaScript (use `yarn run build` to do it manually)
+#### `npm run watch`
+Watches for changes to TypeScript files and compiles them to JavaScript (use `npm run build` to do it manually)
 
-#### `yarn dev`
+#### `npm run dev`
 Runs the development server and restarts it when any file is changed
 
-#### `yarn dev:cron`
+#### `npm run dev:cron`
 Runs the cron job feature using ts-node
 
-#### `yarn start`
+#### `npm run start`
 Runs the server
 
-#### `yarn test`
+#### `npm run test`
 Runs the test suite
 
-#### `yarn run start:prod`
+#### `npm run start:prod`
 Starts the API and cron job in production mode. TypeScript files are compiled in memory on application start.
 
 ## Logs
