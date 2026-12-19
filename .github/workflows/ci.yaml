@@ -18,6 +18,6 @@ jobs:
         cache: 'npm'
     - name: Install Dependencies
       run: npm i
-    - run: npm run eslint .
+    - run: npx eslint .
     - run: npm run tsc:ci
     - run: npm run test
