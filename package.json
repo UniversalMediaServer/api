@@ -3,8 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "engines": {
-    "node": "24",
-    "yarn": ">=1.22.10"
+    "node": "24"
   },
   "scripts": {
     "dev": "DEBUG=\"*universalmediaserver-api:server\" nodemon",
@@ -24,7 +23,7 @@
     "@skyra/jaro-winkler": "^1.1.1",
     "debug": "4.4.3",
     "episode-parser": "2.0.2",
-    "helmet": "^9.0.0",
+    "helmet": "8.3.1",
     "koa": "^3.1.1",
     "koa-bodyparser": "4.4.1",
     "koa-helmet": "^9.0.0",
@@ -52,6 +51,5 @@
     "nodemon": "3.1.14",
     "ts-jest": "29.4.15",
     "typescript-eslint": "^8.6.0"
-  },
-  "packageManager": "yarn@4.19.0"
+  }
 }
