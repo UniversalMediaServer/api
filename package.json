@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "engines": {
-    "node": "24"
+    "node": "26"
   },
   "scripts": {
     "dev": "DEBUG=\"*universalmediaserver-api:server\" nodemon",
@@ -42,7 +42,7 @@
     "@types/jest": "30.0.0",
     "@types/koa-bodyparser": "4.3.13",
     "@types/lodash": "4.17.28",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "@types/object-mapper": "6.2.2",
     "axios": "1.22.0",
     "eslint": "10.17.0",
