@@ -44,7 +44,7 @@
     "@types/lodash": "4.17.28",
     "@types/node": "24.19.5",
     "@types/object-mapper": "6.2.2",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "eslint": "10.17.0",
     "jest": "30.5.2",
     "mongodb-memory-server": "12.0.0",
